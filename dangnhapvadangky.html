@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="styles/danhnhap.css" type="text/css" rel="stylesheet"/>
+<title>Đăng Nhập | Luxury Fashion</title>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ĐĂNG NHẬP -->
+    <div id="loginBox">
+        <h2>Đăng Nhập</h2>
+        <p>Sang Anh Fashion</p>
+
+        <input type="text" id="loginUser" placeholder="Tên đăng nhập">
+        <input type="password" id="loginPass" placeholder="Mật khẩu">
+
+        <button class="btn-main" onclick="login()">
+            Đăng Nhập
+        </button>
+
+        <button class="switch-btn" onclick="showRegister()">
+            Chưa có tài khoản? Đăng ký
+        </button>
+    </div>
+
+    <!-- ĐĂNG KÝ -->
+    <div id="registerBox" class="register-form">
+        <h2>Đăng Ký</h2>
+        <p>Tạo tài khoản mới</p>
+
+        <input type="text" id="regUser" placeholder="Tên đăng nhập">
+
+        <input type="password" id="regPass" placeholder="Mật khẩu">
+
+        <input type="password" id="regPass2" placeholder="Nhập lại mật khẩu">
+
+        <button class="btn-main" onclick="register()">
+            Đăng Ký
+        </button>
+
+        <button class="switch-btn" onclick="showLogin()">
+            Quay lại Đăng nhập
+        </button>
+    </div>
+
+    <div id="message"></div>
+
+    <a href="index.html" class="home-btn">
+        ← Quay về Trang Chủ
+    </a>
+
+</div>
+
+<script>
+
+let savedUser = "admin";
+let savedPass = "123456";
+
+function showMessage(text,bg,color){
+    let msg = document.getElementById("message");
+
+    msg.style.display="block";
+    msg.style.background=bg;
+    msg.style.color=color;
+    msg.innerHTML=text;
+}
+
+function login(){
+
+    let user=document.getElementById("loginUser").value;
+    let pass=document.getElementById("loginPass").value;
+
+    if(user==="" || pass===""){
+        showMessage(
+        "⚠️ Vui lòng nhập đầy đủ thông tin!",
+        "#fff3cd",
+        "#856404");
+        return;
+    }
+
+    if(user===savedUser && pass===savedPass){
+
+        showMessage(
+        "✅ Đăng nhập thành công!",
+        "#d4edda",
+        "#155724");
+
+        setTimeout(()=>{
+            window.location.href="index.html";
+        },1500);
+
+    }else{
+
+        showMessage(
+        "❌ Đăng nhập thất bại!",
+        "#f8d7da",
+        "#721c24");
+    }
+}
+
+function register(){
+
+    let user=document.getElementById("regUser").value;
+    let pass=document.getElementById("regPass").value;
+    let pass2=document.getElementById("regPass2").value;
+
+    if(user==="" || pass==="" || pass2===""){
+
+        showMessage(
+        "⚠️ Vui lòng nhập đầy đủ thông tin!",
+        "#fff3cd",
+        "#856404");
+
+        return;
+    }
+
+    if(pass!==pass2){
+
+        showMessage(
+        "❌ Mật khẩu xác nhận không khớp!",
+        "#f8d7da",
+        "#721c24");
+
+        return;
+    }
+
+    savedUser=user;
+    savedPass=pass;
+
+    showMessage(
+    "✅ Đăng ký thành công!",
+    "#d4edda",
+    "#155724");
+
+    setTimeout(()=>{
+        showLogin();
+    },1500);
+}
+
+function showRegister(){
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("registerBox").style.display="block";
+}
+
+function showLogin(){
+    document.getElementById("registerBox").style.display="none";
+    document.getElementById("loginBox").style.display="block";
+}
+
+</script>
+
+</body>
+</html>

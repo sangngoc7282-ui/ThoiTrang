@@ -1,0 +1,264 @@
+@charset "utf-8";
+/* CSS Document */
+/* Hiệu ứng xuất hiện */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Times New Roman', serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f0f0f,#1f1f1f);
+}
+
+.container{
+    width:420px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(212,175,55,0.3);
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 0 30px rgba(212,175,55,0.15);
+}
+
+h2{
+    text-align:center;
+    color:#D4AF37;
+    margin-bottom:10px;
+}
+
+p{
+    text-align:center;
+    color:#ddd;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin:8px 0;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    outline:none;
+}
+
+input::placeholder{
+    color:#ccc;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    margin-top:12px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn-main{
+    background:#D4AF37;
+    color:black;
+}
+
+.btn-main:hover{
+    transform:translateY(-3px);
+}
+
+.switch-btn{
+    background:transparent;
+    color:#D4AF37;
+    border:1px solid #D4AF37;
+}
+
+.switch-btn:hover{
+    background:#D4AF37;
+    color:black;
+}
+
+.home-btn{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    color:#D4AF37;
+    text-decoration:none;
+}
+
+.home-btn:hover{
+    text-decoration:underline;
+}
+
+#message{
+    display:none;
+    margin-top:15px;
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.register-form{
+    display:none;
+}
+.container{
+    animation: luxuryFade 1s ease;
+}
+
+@keyframes luxuryFade{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Form sang trọng hơn */
+.container{
+    background:rgba(0,0,0,0.75);
+    border:1px solid rgba(212,175,55,.4);
+    box-shadow:
+    0 0 20px rgba(212,175,55,.15),
+    0 0 40px rgba(212,175,55,.08);
+}
+
+/* Tiêu đề ánh kim */
+h2{
+    font-size:36px;
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-weight:700;
+
+    background:linear-gradient(
+        90deg,
+        #F8E7A1,
+        #D4AF37,
+        #FFF2C7,
+        #D4AF37
+    );
+
+    background-size:300% auto;
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    animation:goldShine 5s linear infinite;
+}
+
+@keyframes goldShine{
+    to{
+        background-position:300% center;
+    }
+}
+
+/* Chữ mô tả */
+p{
+    color:#E5E4E2;
+    font-size:15px;
+    letter-spacing:1px;
+}
+
+/* Ô nhập */
+input{
+    transition:.4s;
+}
+
+input:focus{
+    border:1px solid #D4AF37;
+    box-shadow:
+    0 0 10px rgba(212,175,55,.3),
+    0 0 20px rgba(212,175,55,.15);
+    transform:translateY(-2px);
+}
+
+/* Nút vàng kim */
+.btn-main{
+    background:linear-gradient(
+        135deg,
+        #FFF2C7,
+        #D4AF37,
+        #B8860B
+    );
+
+    box-shadow:
+    0 5px 15px rgba(212,175,55,.3);
+}
+
+.btn-main:hover{
+    transform:translateY(-4px);
+    box-shadow:
+    0 10px 25px rgba(212,175,55,.45);
+}
+
+/* Nút phụ */
+.switch-btn{
+    transition:.4s;
+}
+
+.switch-btn:hover{
+    box-shadow:
+    0 0 15px rgba(212,175,55,.25);
+}
+
+/* Link trang chủ */
+.home-btn{
+    position:relative;
+    letter-spacing:1px;
+}
+
+.home-btn::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:-3px;
+    width:0;
+    height:1px;
+    background:#D4AF37;
+    transition:.4s;
+    transform:translateX(-50%);
+}
+
+.home-btn:hover::after{
+    width:100%;
+}
+
+/* Hiệu ứng lấp lánh */
+.container::before{
+    content:"";
+    position:absolute;
+    top:-2px;
+    left:-2px;
+    right:-2px;
+    bottom:-2px;
+    border-radius:22px;
+
+    background:linear-gradient(
+        45deg,
+        transparent,
+        rgba(212,175,55,.15),
+        transparent
+    );
+
+    z-index:-1;
+
+    animation:borderGlow 4s linear infinite;
+}
+
+@keyframes borderGlow{
+    0%{
+        transform:rotate(0deg);
+    }
+    100%{
+        transform:rotate(360deg);
+    }
+}

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANG ANH | Yêu thích</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f7f7f7;
+}
+
+header{
+    background:#111;
+    color:#fff;
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header a{
+    color:#fff;
+    text-decoration:none;
+}
+
+.logo{
+    font-size:28px;
+    letter-spacing:6px;
+}
+
+.container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.info{
+    padding:15px;
+}
+
+.name{
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.price{
+    color:#c89b3c;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.btns{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+button{
+
+    flex:1;
+    padding:12px;
+    border:none;
+    cursor:pointer;
+    border-radius:8px;
+
+}
+
+.cart{
+
+    background:#111;
+    color:#fff;
+
+}
+
+.delete{
+
+    background:#d32f2f;
+    color:#fff;
+
+}
+
+.empty{
+
+    text-align:center;
+    font-size:22px;
+    padding:80px;
+    color:#666;
+
+}
+
+.clear{
+
+    display:block;
+    margin:35px auto;
+    padding:15px 35px;
+    background:#111;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<a href="index.html">
+<i class="fa-solid fa-arrow-left"></i>
+Trang chủ
+</a>
+
+<div class="logo">
+SANG ANH
+</div>
+
+<a href="giohang.html">
+<i class="fa-solid fa-cart-shopping"></i>
+</a>
+
+</header>
+
+<div class="container">
+
+<h1 class="title">
+Sản phẩm yêu thích
+</h1>
+
+<div id="favoriteList" class="grid"></div>
+
+<button id="clearBtn" class="clear">
+Xóa tất cả
+</button>
+
+</div>
+
+<script>
+
+function getFavorites(){
+
+    return JSON.parse(localStorage.getItem("favorites")) || [];
+
+}
+
+function saveFavorites(list){
+
+    localStorage.setItem("favorites",JSON.stringify(list));
+
+}
+
+function renderFavorites(){
+
+    const list=document.getElementById("favoriteList");
+
+    const favorites=getFavorites();
+
+    if(favorites.length===0){
+
+        list.innerHTML=`
+        <div class="empty">
+        ❤️ Chưa có sản phẩm yêu thích
+        </div>`;
+
+        document.getElementById("clearBtn").style.display="none";
+
+        return;
+
+    }
+
+    let html="";
+
+    favorites.forEach(item=>{
+
+        html+=`
+
+        <div class="card">
+
+            <img src="${item.image}">
+
+            <div class="info">
+
+                <div class="name">
+                ${item.name}
+                </div>
+
+                <div class="price">
+                ${item.price.toLocaleString("vi-VN")}đ
+                </div>
+
+                <div class="btns">
+
+                    <button
+                    class="cart"
+                    onclick="addToCart('${item.name}',${item.price},'${item.image}')">
+
+                    Thêm giỏ
+
+                    </button>
+
+                    <button
+                    class="delete"
+                    onclick="removeFavorite('${item.name}')">
+
+                    Xóa
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    list.innerHTML=html;
+
+}
+
+function removeFavorite(name){
+
+    let favorites=getFavorites();
+
+    favorites=favorites.filter(item=>item.name!==name);
+
+    saveFavorites(favorites);
+
+    renderFavorites();
+
+}
+
+function addToCart(name,price,image){
+
+    let cart=JSON.parse(localStorage.getItem("cart"))||[];
+
+    const item=cart.find(p=>p.name===name);
+
+    if(item){
+
+        item.quantity++;
+
+    }else{
+
+        cart.push({
+
+            id:Date.now(),
+
+            name:name,
+
+            price:price,
+
+            image:image,
+
+            quantity:1,
+
+            size:"Mặc định",
+
+            color:"Mặc định"
+
+        });
+
+    }
+
+    localStorage.setItem("cart",JSON.stringify(cart));
+
+    alert("Đã thêm vào giỏ hàng");
+
+}
+
+document.getElementById("clearBtn").onclick=function(){
+
+    if(confirm("Xóa toàn bộ sản phẩm yêu thích?")){
+
+        localStorage.removeItem("favorites");
+
+        renderFavorites();
+
+    }
+
+}
+
+renderFavorites();
+
+</script>
+
+</body>
+</html>

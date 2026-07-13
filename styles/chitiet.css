@@ -1,0 +1,442 @@
+/*=========================
+CHI TIẾT SẢN PHẨM
+=========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Montserrat',sans-serif;
+    background:#f8f8f8;
+    color:#222;
+
+}
+
+/*=========================
+HEADER
+=========================*/
+
+header{
+
+    width:100%;
+    height:90px;
+    background:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 8%;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+    z-index:999;
+
+}
+
+header nav ul{
+
+    display:flex;
+    gap:35px;
+    list-style:none;
+
+}
+
+header nav a{
+
+    color:#222;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+
+}
+
+header nav a:hover{
+
+    color:#c8a96a;
+
+}
+
+.back-btn{
+
+    background:#111;
+    color:#fff;
+    text-decoration:none;
+    padding:12px 24px;
+    border-radius:30px;
+    transition:.3s;
+
+}
+
+.back-btn:hover{
+
+    background:#c8a96a;
+
+}
+
+/*=========================
+DETAIL
+=========================*/
+
+.detail-container{
+
+    width:90%;
+    max-width:1400px;
+    margin:70px auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+
+}
+
+.detail-left{
+
+    background:#fff;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+}
+
+.detail-left img{
+
+    width:100%;
+    border-radius:15px;
+
+}
+
+.detail-right h1{
+
+    font-size:42px;
+    margin:20px 0;
+
+}
+
+.category{
+
+    color:#c8a96a;
+    font-weight:bold;
+    letter-spacing:2px;
+
+}
+
+#product-price{
+
+    font-size:34px;
+    color:#d19d36;
+    margin-bottom:20px;
+
+}
+
+.rating{
+
+    color:#f2b01e;
+    font-size:20px;
+    margin-bottom:25px;
+
+}
+
+.rating span{
+
+    color:#666;
+    font-size:15px;
+    margin-left:10px;
+
+}
+
+.desc{
+
+    color:#666;
+    line-height:1.8;
+    margin-bottom:30px;
+
+}
+
+/*=========================
+SIZE
+=========================*/
+
+.size-box h3,
+.color-box h3{
+
+    margin-bottom:15px;
+
+}
+
+.sizes{
+
+    display:flex;
+    gap:15px;
+    margin-bottom:30px;
+
+}
+
+.sizes button{
+
+    width:55px;
+    height:55px;
+    border:none;
+    background:#eee;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:bold;
+
+}
+
+.sizes button:hover{
+
+    background:#111;
+    color:#fff;
+
+}
+
+/*=========================
+COLOR
+=========================*/
+
+.colors{
+
+    display:flex;
+    gap:18px;
+    margin-bottom:30px;
+
+}
+
+.colors span{
+
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    cursor:pointer;
+    border:3px solid #fff;
+    box-shadow:0 0 5px rgba(0,0,0,.3);
+
+}
+
+.black{
+
+    background:#111;
+
+}
+
+.white{
+
+    background:#fff;
+    border:1px solid #ccc !important;
+
+}
+
+.brown{
+
+    background:#8b5a2b;
+
+}
+
+/*=========================
+QUANTITY
+=========================*/
+
+.quantity{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:35px;
+
+}
+
+.quantity button{
+
+    width:45px;
+    height:45px;
+    border:none;
+    background:#111;
+    color:#fff;
+    cursor:pointer;
+    border-radius:8px;
+    font-size:20px;
+
+}
+
+.quantity input{
+
+    width:70px;
+    height:45px;
+    text-align:center;
+    font-size:18px;
+
+}
+
+/*=========================
+BUTTON
+=========================*/
+
+.action{
+
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+
+}
+
+.action button{
+
+    padding:15px 35px;
+    border:none;
+    border-radius:35px;
+    cursor:pointer;
+    font-size:17px;
+    transition:.3s;
+
+}
+
+#add-cart{
+
+    background:#111;
+    color:#fff;
+
+}
+
+#add-cart:hover{
+
+    background:#c8a96a;
+
+}
+
+#favorite{
+
+    background:#fff;
+    border:2px solid #111;
+
+}
+
+#favorite:hover{
+
+    background:#111;
+    color:#fff;
+
+}
+
+/*=========================
+INFO
+=========================*/
+
+.info{
+
+    width:90%;
+    max-width:1200px;
+    margin:80px auto;
+
+}
+
+.info h2{
+
+    margin-bottom:25px;
+    font-size:34px;
+
+}
+
+.info p{
+
+    line-height:2;
+    color:#666;
+
+}
+
+/*=========================
+RELATED
+=========================*/
+
+.related{
+
+    width:90%;
+    max-width:1400px;
+    margin:80px auto;
+
+}
+
+.related h2{
+
+    text-align:center;
+    margin-bottom:40px;
+    font-size:38px;
+
+}
+
+#related-products{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+
+}
+
+/*=========================
+FOOTER
+=========================*/
+
+footer{
+
+    background:#111;
+    color:#fff;
+    text-align:center;
+    padding:30px;
+    margin-top:80px;
+
+}
+
+/*=========================
+RESPONSIVE
+=========================*/
+
+@media(max-width:900px){
+
+.detail-container{
+
+grid-template-columns:1fr;
+
+}
+
+.detail-right{
+
+text-align:center;
+
+}
+
+.sizes,
+.colors,
+.quantity,
+.action{
+
+justify-content:center;
+
+}
+
+}
+/*=========================
+ACTIVE
+=========================*/
+
+.sizes button.active{
+
+    background:#111;
+
+    color:#fff;
+
+    transform:scale(1.08);
+
+}
+
+.colors span.active{
+
+    transform:scale(1.25);
+
+    border:3px solid #d4af37;
+
+    box-shadow:0 0 15px rgba(212,175,55,.6);
+
+}

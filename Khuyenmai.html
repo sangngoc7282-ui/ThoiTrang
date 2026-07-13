@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="styles/khuyenmai.css" type="text/css" rel="stylesheet"/>
+<title>SANG ANH - Khuyến Mãi</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f8f6f2;
+}
+
+/* Header */
+header{
+    background:#fff;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+}
+
+.home-btn{
+    text-decoration:none;
+    color:#000;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.logo{
+    font-size:28px;
+    letter-spacing:8px;
+}
+
+.cart{
+    position:relative;
+    font-size:26px;
+    cursor:pointer;
+}
+
+.cart-count{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    background:red;
+    color:white;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    font-size:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Banner */
+.banner{
+    width:100%;
+    height:400px;
+    overflow:hidden;
+}
+
+.banner img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* Sản phẩm */
+.products{
+    max-width:1200px;
+    margin:50px auto;
+    padding:0 20px;
+}
+
+.products h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.info{
+    padding:15px;
+}
+
+.price{
+    color:#c89b3c;
+    font-weight:bold;
+    font-size:22px;
+}
+
+.old{
+    color:#999;
+    text-decoration:line-through;
+    margin-left:10px;
+}
+
+.buy{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    background:black;
+    color:white;
+    cursor:pointer;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:30px;
+    margin-top:50px;
+    background:#111;
+    color:white;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="home-btn">🏠<span style="color: #FFFFFF"> Trang Chủ</span></a>
+
+
+<div class="logo">SANG ANH</div>
+  <a href="giohang.html" class="cart" id="openCart">
+    🛒
+    <span id="cart-count">0</span>
+</a>
+
+</header>
+
+<!-- Banner -->
+
+<div class="banner">
+    <img src= "image/aba8c3fd-c348-40ad-b75f-7d53f50bb9f0 (1).png"/>
+</div>
+
+<section class="products">
+    <h2>FLASH SALE UP TO 70%</h2>
+<div class="grid">
+
+    <!-- Sản phẩm 1 -->
+    <div class="card">
+        <img src= "image/bc981c5e4c7a35c556608577e4ca00d8.jpg"/>
+
+        <div class="info">
+            <h3>Đầm Luxury</h3>
+
+            <p>
+                <span class="price">699.000đ</span>
+                <span class="old">1.599.000đ</span>
+            </p>
+
+            <button class="buy"
+            onclick="addPromoCart(
+            'Đầm Luxury',
+            699000,
+            '../Users/GL/OneDrive/Pictures/bc981c5e4c7a35c556608577e4ca00d8.jpg'
+            )">
+                Thêm vào giỏ
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Sản phẩm 2 -->
+    <div class="card">
+        <img src= "image/68327fbd22eee309e46f019f598034ed.jpg"/>
+
+        <div class="info">
+            <h3>Set Công Sở</h3>
+
+            <p>
+                <span class="price">899.000đ</span>
+                <span class="old">1.999.000đ</span>
+            </p>
+
+            <button class="buy"
+            onclick="addPromoCart(
+            'Set Công Sở',
+            899000,
+            '../Users/GL/OneDrive/Pictures/68327fbd22eee309e46f019f598034ed.jpg'
+            )">
+                Thêm vào giỏ
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Sản phẩm 3 -->
+    <div class="card">
+        <img src= "image/954e6e87dd9b6352b42b76f1b59cef8c.jpg"/>
+
+        <div class="info">
+            <h3>Áo Kiểu Hàn Quốc</h3>
+
+            <p>
+                <span class="price">499.000đ</span>
+                <span class="old">999.000đ</span>
+            </p>
+
+            <button class="buy"
+            onclick="addPromoCart(
+            'Áo Kiểu Hàn Quốc',
+            499000,
+            '../Users/GL/OneDrive/Pictures/954e6e87dd9b6352b42b76f1b59cef8c.jpg'
+            )">
+                Thêm vào giỏ
+            </button>
+
+        </div>
+    </div>
+
+</div>
+
+</section>
+
+<footer>
+  © 2026 SANG ANH - Thời Trang Nữ Cao Cấp
+</footer>
+ <script src= "scripts/khuyenmai.js"></script>
+    <script src= "scripts/sanpham.js"></script>
+    <script src="scripts/chatbox.js"></script>
+    
+</body>
+</html>

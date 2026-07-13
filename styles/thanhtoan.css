@@ -1,0 +1,380 @@
+/*=========================================
+SANG ANH FASHION
+THANH TOÁN
+=========================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI",sans-serif;
+    background:#f5f5f5;
+    color:#222;
+}
+
+/* HEADER */
+
+.header{
+    height:80px;
+    background:#111;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 60px;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:2px;
+    color:#d4af37;
+}
+
+.back-btn{
+    color:#fff;
+    text-decoration:none;
+    font-size:16px;
+    transition:.3s;
+}
+
+.back-btn:hover{
+    color:#d4af37;
+}
+
+.back-btn i{
+    margin-right:8px;
+}
+
+/* STEP */
+
+.step-box{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.step{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.step span{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#ddd;
+    color:#444;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+}
+
+.step p{
+    margin-top:10px;
+    font-size:15px;
+}
+
+.step.done span,
+.step.active span{
+    background:#d4af37;
+    color:#fff;
+}
+
+.line{
+    width:120px;
+    height:3px;
+    background:#ddd;
+    margin:0 10px;
+}
+
+.line.active{
+    background:#d4af37;
+}
+
+/* MAIN */
+
+.checkout-container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+    padding-bottom:60px;
+}
+
+.checkout-left,
+.checkout-right{
+    background:#fff;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.checkout-left h2,
+.checkout-right h2{
+    margin-bottom:20px;
+    color:#111;
+}
+
+/* FORM */
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+    transition:.3s;
+    font-size:15px;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+    border-color:#d4af37;
+}
+
+/* PAYMENT */
+
+.payment-method{
+    margin-top:20px;
+}
+
+.pay-item{
+    display:flex;
+    align-items:center;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    margin-bottom:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.pay-item:hover{
+    border-color:#d4af37;
+}
+
+.pay-item input{
+    margin-right:12px;
+}
+
+.pay-item i{
+    color:#d4af37;
+    margin-right:8px;
+}
+
+/* QR */
+
+.qr-box{
+    margin-top:25px;
+    text-align:center;
+    border:1px dashed #d4af37;
+    padding:25px;
+    border-radius:12px;
+}
+
+.qr-box img{
+    width:220px;
+    height:220px;
+    object-fit:contain;
+    margin:15px 0;
+}
+
+.bank-info{
+    text-align:left;
+    line-height:2;
+}
+
+/* BUTTON */
+
+.pay-btn{
+    width:100%;
+    margin-top:30px;
+    padding:15px;
+    background:#111;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.pay-btn:hover{
+    background:#d4af37;
+    color:#111;
+}
+
+.pay-btn i{
+    margin-right:8px;
+}
+
+/* ORDER */
+
+.order-list{
+    max-height:350px;
+    overflow-y:auto;
+    margin-bottom:25px;
+}
+
+.order-item{
+    display:flex;
+    align-items:center;
+    margin-bottom:18px;
+    border-bottom:1px solid #eee;
+    padding-bottom:15px;
+}
+
+.order-item img{
+    width:75px;
+    height:75px;
+    object-fit:cover;
+    border-radius:8px;
+    margin-right:15px;
+}
+
+.order-info{
+    flex:1;
+}
+
+.order-info h4{
+    font-size:16px;
+    margin-bottom:5px;
+}
+
+.order-info p{
+    color:#666;
+    font-size:14px;
+}
+
+.price-box{
+    border-top:1px solid #ddd;
+    padding-top:20px;
+}
+
+.price-row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:12px;
+}
+
+.total{
+    font-size:20px;
+    font-weight:bold;
+    color:#d4af37;
+}
+
+/* POPUP */
+
+.success-popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+}
+
+.popup-content{
+    background:#fff;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    width:380px;
+    animation:popup .35s ease;
+}
+
+@keyframes popup{
+    from{
+        transform:scale(.8);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.success-icon{
+    font-size:70px;
+    color:#27ae60;
+    margin-bottom:20px;
+}
+
+.popup-content h2{
+    margin-bottom:12px;
+}
+
+.popup-content p{
+    margin-bottom:25px;
+}
+
+#homeBtn{
+    background:#111;
+    color:#fff;
+    border:none;
+    padding:12px 28px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#homeBtn:hover{
+    background:#d4af37;
+    color:#111;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .checkout-container{
+        grid-template-columns:1fr;
+    }
+
+    .header{
+        padding:0 20px;
+    }
+
+    .logo{
+        font-size:22px;
+    }
+
+    .line{
+        width:60px;
+    }
+
+    .step p{
+        font-size:13px;
+    }
+
+    .popup-content{
+        width:90%;
+    }
+
+}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Luxury Fashion House | Giỏ hàng</title>
+
+<link rel="stylesheet" href="styles/dinhdang.css">
+<link rel="stylesheet" href="styles/giohang.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="logo">
+
+<a href="index.html">
+
+<img src="image/logo.jpg" width="120">
+
+</a>
+
+</div>
+
+<nav>
+
+<ul>
+
+<li><a href="index.html">Trang chủ</a></li>
+
+<li><a href="sanpham.html">Sản phẩm</a></li>
+
+<li><a href="Khuyenmai.html">Khuyến mãi</a></li>
+
+<li><a href="lienhe.html">Liên hệ</a></li>
+
+</ul>
+
+</nav>
+
+<a href="sanpham.html" class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Tiếp tục mua
+
+</a>
+
+</header>
+
+<!-- ================= BANNER ================= -->
+
+<section class="cart-banner">
+
+<h1>
+
+🛒 Giỏ hàng của bạn
+
+</h1>
+
+<p>
+
+Kiểm tra sản phẩm trước khi tiến hành thanh toán.
+
+</p>
+
+</section>
+
+<!-- ================= CART ================= -->
+
+<section class="cart-container">
+
+<div class="cart-left">
+
+<div class="cart-title">
+
+<h2>Sản phẩm</h2>
+
+</div>
+
+<div id="cart-items">
+
+<!-- giohang.js sẽ render -->
+
+</div>
+
+<div id="empty-cart" style="display:none;">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+<h3>
+
+Giỏ hàng của bạn đang trống
+
+</h3>
+
+<p>
+
+Hãy khám phá thêm nhiều sản phẩm cao cấp.
+
+</p>
+
+<a href="sanpham.html" class="shop-btn">
+
+Mua sắm ngay
+
+</a>
+
+</div>
+
+</div>
+
+<div class="cart-right">
+
+<div class="summary">
+
+<h2>
+
+Tóm tắt đơn hàng
+
+</h2>
+
+<div class="summary-row">
+
+<span>Số sản phẩm</span>
+
+<span id="total-items">0</span>
+
+</div>
+
+<div class="summary-row">
+
+<span>Tạm tính</span>
+
+<span id="sub-total">0đ</span>
+
+</div>
+
+<div class="summary-row">
+
+<span>Phí vận chuyển</span>
+
+<span>Miễn phí</span>
+
+</div>
+
+<hr>
+
+<div class="summary-total">
+
+<span>Tổng cộng</span>
+
+<span id="grand-total">
+
+0đ
+
+</span>
+
+</div>
+
+<button id="checkout-btn">
+
+<i class="fa-solid fa-credit-card"></i>
+
+Thanh toán
+
+</button>
+
+<a href="sanpham.html" class="continue-btn">
+
+Tiếp tục mua sắm
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<p>
+
+© 2026 Luxury Fashion House
+
+</p>
+
+</footer>
+
+<script src="scripts/giohang.js"></script>
+
+</body>
+
+</html>

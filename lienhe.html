@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liên Hệ - Sang Anh Shop</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Times New Roman', serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f0f0f,#1c1c1c);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.contact-box{
+    width:700px;
+    max-width:90%;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(212,175,55,.3);
+    border-radius:20px;
+    padding:40px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+h1{
+    text-align:center;
+    color:#D4AF37;
+    margin-bottom:10px;
+    letter-spacing:3px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#ddd;
+    margin-bottom:30px;
+}
+
+.info{
+    margin-bottom:25px;
+    color:#f5f5f5;
+    line-height:1.8;
+}
+
+.info strong{
+    color:#D4AF37;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,.08);
+    color:white;
+    outline:none;
+}
+
+textarea{
+    resize:none;
+    height:120px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#D4AF37;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+.home-btn{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    color:#D4AF37;
+    text-decoration:none;
+}
+
+.home-btn:hover{
+    text-decoration:underline;
+}
+
+#message{
+    display:none;
+    margin-top:15px;
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contact-box">
+
+    <h1>LIÊN HỆ</h1>
+
+    <p class="subtitle">
+        Chúng tôi luôn sẵn sàng hỗ trợ và tư vấn cho bạn.
+    </p>
+
+    <div class="info">
+        <p><strong>Địa chỉ:</strong> Đường đảo hai bí, TP. Hồ Chí Minh</p>
+        <p><strong>Điện thoại:</strong> 0236 6736 99</p>
+        <p><strong>Email:</strong> info@sanganhfashion.com</p>
+        <p><strong>Giờ làm việc:</strong> 08:00 - 22:00</p>
+    </div>
+
+    <form id="contactForm">
+
+        <input type="text" id="name" placeholder="Họ và tên">
+
+        <input type="email" id="email" placeholder="Email">
+
+        <input type="tel" id="phone" placeholder="Số điện thoại">
+
+        <textarea id="content"
+        placeholder="Nội dung liên hệ"></textarea>
+
+        <button type="submit">
+            Gửi Liên Hệ
+        </button>
+
+    </form>
+
+    <div id="message"></div>
+
+    <a href="index.html" class="home-btn">
+        ← Quay về Trang Chủ
+    </a>
+
+</div>
+
+<script>
+document.getElementById("contactForm")
+.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let name =
+    document.getElementById("name").value;
+
+    let email =
+    document.getElementById("email").value;
+
+    let content =
+    document.getElementById("content").value;
+
+    let message =
+    document.getElementById("message");
+
+    if(name==="" || email==="" || content===""){
+
+        message.style.display="block";
+        message.style.background="#f8d7da";
+        message.style.color="#721c24";
+        message.innerHTML=
+        "❌ Vui lòng nhập đầy đủ thông tin!";
+
+    }else{
+
+        message.style.display="block";
+        message.style.background="#d4edda";
+        message.style.color="#155724";
+        message.innerHTML=
+        "✅ Gửi liên hệ thành công! Chúng tôi sẽ phản hồi sớm nhất.";
+
+        document.getElementById("contactForm").reset();
+    }
+});
+</script>
+
+</body>
+</html>
+```
